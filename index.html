@@ -1,126 +1,124 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <meta name="theme-color" content="#090f1b">
-  <meta name="description" content="After Hours — your personal city of curiosity, cinema, creativity and new chapters.">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="apple-mobile-web-app-title" content="After Hours">
-  <link rel="manifest" href="./manifest.webmanifest">
-  <link rel="icon" href="./icons/icon.svg" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
-  <title>AFTER HOURS</title>
-  <style>
-    :root{--bg:#080e19;--panel:#111d2d;--ink:#eef3fb;--muted:#9baec5;--blue:#9fc5ff;--line:#2b3c53}
-    *{box-sizing:border-box}
-    body{margin:0;background:radial-gradient(ellipse at 75% 0%,#26365a 0%,transparent 38%),linear-gradient(180deg,#080e19,#0b1422 58%,#090e18);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh;min-height:100dvh}
-    button,input,textarea{font:inherit}button{cursor:pointer}
-    .shell{max-width:850px;margin:auto;padding:calc(20px + env(safe-area-inset-top)) 16px calc(44px + env(safe-area-inset-bottom))}
-    header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:8px 0 18px}
-    .eyebrow{font-size:10px;letter-spacing:.19em;color:#a9bfdc;text-transform:uppercase}
-    h1{font-size:clamp(29px,7vw,48px);letter-spacing:.07em;margin:5px 0 2px;font-weight:750}
-    .sub{font-size:12px;color:var(--muted)}
-    .moon{font-size:28px;border:1px solid #35465e;border-radius:50%;width:48px;height:48px;display:grid;place-items:center;background:#152238;flex:none}
-    .hero{height:210px;border-radius:20px;overflow:hidden;position:relative;border:1px solid #33435b;background:#101c31;margin-bottom:17px}
-    .hero svg{width:100%;height:100%;display:block}.hero-copy{position:absolute;left:20px;bottom:17px;text-shadow:0 2px 14px #000}.hero-copy strong{font-size:20px;display:block}.hero-copy span{font-size:11px;color:#d5e3f6;letter-spacing:.12em}
-    nav{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin:15px 0}
-    nav button{background:#142136;color:#a9bbd2;border:1px solid #2a3b53;border-radius:12px;padding:11px 4px;font-size:11px}
-    nav button.active{background:#263d5b;color:#fff;border-color:#789bc7}
-    .card{background:linear-gradient(145deg,rgba(24,39,59,.97),rgba(15,26,42,.97));border:1px solid var(--line);border-radius:17px;padding:16px;margin:12px 0;box-shadow:0 12px 32px #0002}
-    .label{font-size:10px;letter-spacing:.17em;text-transform:uppercase;color:var(--blue);font-weight:700}
-    h2{font-size:20px;margin:7px 0 8px}h3{font-size:15px;margin:4px 0 6px}
-    p{line-height:1.55;color:#c4d0df;font-size:13px;margin:6px 0}
-    .quote{font-size:19px;line-height:1.4;color:#f3f6fb;margin:10px 0}
-    .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-    .tile{background:#1a2a40;border:1px solid #30435d;border-radius:14px;padding:14px;min-height:94px}
-    .tile .emoji{font-size:20px}.tile b{display:block;margin:8px 0 3px;font-size:13px}.tile small{color:var(--muted);font-size:11px}
-    .action{border:1px solid #607fa9;background:#263f60;color:#f3f7ff;padding:10px 13px;border-radius:10px;font-size:12px;margin:8px 6px 0 0}
-    .secondary{background:#152338;border-color:#3b506d;color:#c9d9ed}
-    .goal{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid #29394f;font-size:13px;color:#d8e2ef}
-    .goal:last-child{border:0}.goal input{accent-color:#a9c9ff;margin-top:3px;width:17px;height:17px}
-    .movie-art{height:120px;border-radius:12px;background:linear-gradient(120deg,#1c304b,#101522 65%,#573a46);display:flex;align-items:end;padding:13px;margin:10px 0;position:relative;overflow:hidden}
-    .movie-art:after{content:"";position:absolute;right:12px;top:-28px;width:125px;height:155px;border:1px solid #b5c9e966;border-radius:50%;transform:rotate(35deg);box-shadow:0 0 38px #9bbcff44}
-    .movie-art span{font-size:11px;letter-spacing:.16em;color:#d8e6fb;z-index:1}
-    textarea,input[type=text]{width:100%;background:#0c1727;border:1px solid #354a66;color:#eef3fb;border-radius:10px;padding:11px;outline:none}
-    textarea{min-height:105px;resize:vertical}.tiny{font-size:10px;color:#9aacc3}.pill{display:inline-block;border:1px solid #435a78;border-radius:99px;padding:4px 8px;color:#b8cce7;font-size:10px;margin:3px 3px 0 0}
-    .hidden{display:none!important}.foot{text-align:center;color:#8297b3;font-size:10px;letter-spacing:.14em;margin:25px 0 8px}
-    .row{display:flex;justify-content:space-between;align-items:center;gap:10px}
-    .install{background:#172a43;border:1px solid #607fa9;color:#eaf2ff;border-radius:9px;padding:8px 10px;font-size:11px}
-    a{color:#bed5f6}
-    @media(min-width:650px){.hero{height:270px}.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
-    @media(max-width:380px){nav{gap:4px}nav button{font-size:10px;padding:10px 2px}}
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080d18">
+<meta name="description" content="After Hours — your personal city of curiosity, cinema, creativity and new chapters.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="After Hours">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icons/icon.svg" type="image/svg+xml">
+<title>AFTER HOURS</title>
+<style>
+:root{--bg:#080d18;--panel:#101b2b;--panel2:#17263a;--ink:#f0f3f8;--muted:#a6b4c7;--blue:#a9c9fa;--line:#30415a;--gold:#d6b58a}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(ellipse at 80% -10%,#23365a 0,transparent 38%),linear-gradient(180deg,#080d18,#0b1422 58%,#080d18);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh;min-height:100dvh}
+button,input,textarea{font:inherit}button{cursor:pointer}
+.shell{max-width:900px;margin:auto;padding:calc(18px + env(safe-area-inset-top)) 16px calc(42px + env(safe-area-inset-bottom))}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:6px 0 18px}
+.eyebrow,.label{font-size:10px;letter-spacing:.2em;color:var(--blue);text-transform:uppercase;font-weight:750}
+h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(34px,8vw,54px);letter-spacing:.045em;margin:5px 0 1px;font-weight:500}
+h1 span{color:var(--blue)}
+.sub{font-family:Georgia,serif;font-style:italic;color:#c3cfdf;font-size:14px}
+.moon{font-size:25px;border:1px solid #40516a;border-radius:50%;width:46px;height:46px;display:grid;place-items:center;background:#152238;flex:none}
+.hero{height:clamp(235px,53vw,390px);border-radius:20px;overflow:hidden;position:relative;border:1px solid #3a4c68;margin-bottom:17px;background:#101c31}
+.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(5,10,20,.7),transparent 75%),linear-gradient(0deg,rgba(5,10,20,.7),transparent 60%),url("./assets/city-night.jpg") center 48%/cover}
+.hero-copy{position:absolute;left:20px;right:18px;bottom:20px;text-shadow:0 2px 16px #000}
+.hero-copy span{font-size:10px;color:#c7d8f2;letter-spacing:.19em}
+.hero-copy strong{font-family:Georgia,serif;font-size:clamp(23px,5vw,34px);font-weight:500;display:block;margin-top:5px}
+nav{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin:15px 0 18px}
+nav button{background:#142136;color:#b6c5d8;border:1px solid #2a3b53;border-radius:12px;padding:11px 4px;font-size:11px}
+nav button.active{background:#263d5b;color:#fff;border-color:#8aa9d2}
+.card{background:linear-gradient(145deg,rgba(24,39,59,.97),rgba(13,23,38,.98));border:1px solid var(--line);border-radius:18px;padding:16px;margin:12px 0;box-shadow:0 14px 34px #0003}
+h2{font-family:Georgia,serif;font-size:25px;font-weight:500;margin:7px 0 9px}
+h3{font-size:15px;margin:4px 0 6px}
+p{line-height:1.58;color:#c4d0df;font-size:13px;margin:7px 0}
+.quote{font-family:Georgia,serif;font-size:21px;line-height:1.4;color:#f3f6fb;margin:10px 0}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.tile{position:relative;min-height:160px;border:1px solid #3a4c68;border-radius:15px;overflow:hidden;background:#17263a;display:flex;align-items:end;padding:13px;text-decoration:none;color:white}
+.tile:before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(4,8,15,.88),rgba(4,8,15,.03) 75%),var(--tile-image) center/cover;transition:transform .35s}
+.tile:active:before{transform:scale(1.04)}
+.tile-content{position:relative;z-index:1}.tile b{display:block;font-family:Georgia,serif;font-size:18px;font-weight:500;margin:0 0 4px}.tile small{color:#d0d9e6;font-size:11px;line-height:1.4}
+.action{border:1px solid #7897c2;background:#263f60;color:#f3f7ff;padding:10px 14px;border-radius:10px;font-size:12px;margin:8px 6px 0 0}
+.secondary{background:#152338;border-color:#405572;color:#d0dced}
+.goal{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid #29394f;font-size:13px;color:#d8e2ef}
+.goal:last-child{border:0}.goal input{accent-color:#a9c9ff;margin-top:3px;width:17px;height:17px}
+.movie-art{height:clamp(145px,38vw,230px);border-radius:13px;background:linear-gradient(90deg,rgba(5,10,19,.85),rgba(5,10,19,.05)),url("./assets/cinema-projector.jpg") center/cover;display:flex;align-items:end;padding:15px;margin:12px 0;position:relative;overflow:hidden;border:1px solid #52617a}
+.movie-art span{font-size:10px;letter-spacing:.19em;color:#e1e9f6;z-index:1;text-shadow:0 2px 10px #000}
+.feature-photo{width:100%;height:190px;object-fit:cover;border-radius:13px;border:1px solid #3a4c68;display:block;margin:11px 0}
+textarea,input[type=text]{width:100%;background:#0c1727;border:1px solid #354a66;color:#eef3fb;border-radius:10px;padding:11px;outline:none}
+textarea{min-height:105px;resize:vertical}.tiny{font-size:10px;color:#9aacc3}.pill{display:inline-block;border:1px solid #435a78;border-radius:99px;padding:4px 8px;color:#c3d5ef;font-size:10px;margin:3px 3px 0 0}
+.hidden{display:none!important}.foot{text-align:center;color:#8297b3;font-size:10px;letter-spacing:.14em;margin:25px 0 8px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.install{background:#172a43;border:1px solid #607fa9;color:#eaf2ff;border-radius:9px;padding:8px 10px;font-size:11px}
+a{color:#bed5f6}
+@media(min-width:650px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.hero{height:360px}}
+@media(max-width:390px){nav{gap:4px}nav button{font-size:10px;padding:10px 2px}.tile{min-height:145px}}
+</style>
 </head>
 <body>
-  <div class="shell">
-    <header>
-      <div><div class="eyebrow" id="dateLine">YOUR PERSONAL CITY · VOL. 001</div><h1>AFTER HOURS<span style="color:#9fc5ff">.</span></h1><div class="sub">A little progress. A little adventure.</div></div>
-      <div class="row"><button id="installButton" class="install hidden" type="button">Install</button><div class="moon" aria-hidden="true">☾</div></div>
-    </header>
-    <section class="hero" aria-label="Night city skyline">
-      <svg viewBox="0 0 900 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-        <defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#26395d"/><stop offset=".55" stop-color="#111d35"/><stop offset="1" stop-color="#080f1d"/></linearGradient><linearGradient id="glow"><stop stop-color="#8c9ff8" stop-opacity=".5"/><stop offset="1" stop-color="#9a65b5" stop-opacity="0"/></linearGradient></defs>
-        <rect width="900" height="300" fill="url(#sky)"/><circle cx="690" cy="62" r="95" fill="url(#glow)"/>
-        <g fill="#0a1322" stroke="#415575" stroke-width="1"><path d="M0 300V150h60v-40h22v40h32v-70h22v70h38v-110h28v110h22v-55h38v55h32v-95h32v95h28v-145h36v145h20v-70h42v70h28v-120h28v120h32v-85h38v85h22v-165h36v165h28v-105h42v105h25v-65h45v65h20v-130h38v130h24v-85h30v85h20v-45h42v45h20v-105h35v105h40v0z"/></g>
-        <g fill="#9ec6ff" opacity=".8"><path d="M180 90h5v8h-5zm10 0h5v8h-5zm0 18h5v8h-5zm115-20h5v8h-5zm12 0h5v8h-5zm145-20h5v8h-5zm0 18h5v8h-5zm180 0h5v8h-5zm12 18h5v8h-5zm65-35h5v8h-5zm0 18h5v8h-5z"/></g>
-        <path d="M0 272Q220 245 420 272T900 260V300H0" fill="#101b2b"/><path d="M0 280Q220 253 420 280T900 268" stroke="#789bd0" stroke-opacity=".45" fill="none"/>
-      </svg><div class="hero-copy"><span>YOUR PRIVATE DIGITAL CITY</span><strong>Make room for wonder.</strong></div>
-    </section>
-    <nav id="nav" aria-label="Main sections"></nav>
-    <main id="content"></main>
-    <div class="foot">AFTER HOURS · YOUR WORLD · YOUR PACE</div>
+<div class="shell">
+<header><div><div class="eyebrow" id="dateLine">YOUR PERSONAL CITY · VOL. 001</div><h1>AFTER HOURS<span>.</span></h1><div class="sub">A little progress. A little adventure.</div></div><div class="moon" aria-hidden="true">☾</div></header>
+<section class="hero" aria-label="Cinematic city at night"><div class="hero-copy"><span>YOUR PRIVATE DIGITAL CITY</span><strong>Make room for wonder.</strong></div></section>
+<nav id="nav" aria-label="Main sections"></nav><main id="content"></main>
+<div class="foot">AFTER HOURS · YOUR WORLD · YOUR PACE</div>
+</div>
+<script>
+const tabs=[["home","⌂","Home"],["discover","✦","Discover"],["cinema","▣","Cinema"],["play","◇","Play"],["create","✎","Create"]];
+let current="home",filmIndex=0,promptIndex=0,quizChoice="";
+const goals=["Make a little progress on THE EXCHANGE","Do one thing for my future independence","Make time for something purely enjoyable"];
+const quotes=["Your life is still unfolding.","You are allowed to build a life that excites you.","A small step is still a step toward somewhere new.","My story contains darkness, but it was never made of darkness alone.","Make room for the things that make you feel alive."];
+const films=[["Collateral","2004 · Crime thriller","A taxi driver gets pulled into one unforgettable night in Los Angeles.","For nocturnal city atmosphere, suspense and fascinating characters."],["Chungking Express","1994 · Hong Kong romance","Two stories of loneliness, chance encounters and unexpected connection.","A love letter to Hong Kong's nighttime atmosphere."],["The Talented Mr. Ripley","1999 · Psychological thriller","Identity, ambition and deception in an exquisitely stylish world.","For character psychology and beautiful cinematography."],["The Game","1997 · Mystery thriller","A wealthy man finds his carefully controlled life turning into a mystery.","For the twists. Go in knowing as little as possible."]];
+const prompts=["A woman receives a letter from herself, dated twenty years in the future. What does it say?","A luxury hotel has one room that doesn't appear on any floor plan. Who discovers it?","Two strangers meet every night at the same café, but neither remembers meeting the other.","A financial institution secretly sells its clients' happiest memories. One customer wants hers back."];
+const get=(key,fallback)=>{try{return JSON.parse(localStorage.getItem("ah_"+key))??fallback}catch{return fallback}};
+const put=(key,value)=>localStorage.setItem("ah_"+key,JSON.stringify(value));
+function nav(){document.getElementById("nav").innerHTML=tabs.map(([id,icon,name])=>`<button type="button" class="${current===id?'active':''}" aria-current="${current===id?'page':'false'}" onclick="go('${id}')">${icon} ${name}</button>`).join("")}
+function go(tab){current=tab;render()}
+function render(){
+ nav();const content=document.getElementById("content");
+ if(current==="home"){
+  const checks=get("goals",[]);
+  content.innerHTML=`<section class="card"><div class="label">Today's thought</div><div class="quote">“${quotes[new Date().getDate()%quotes.length]}”</div><p>Take your time. Keep going. You don't have to accomplish everything today.</p></section>
+  <section class="card"><div class="label">The Ambition Room</div><h2>Little steps count.</h2>${goals.map((goal,index)=>`<label class="goal"><input type="checkbox" ${checks.includes(index)?"checked":""} onchange="toggleGoal(${index},this.checked)"><span>${goal}</span></label>`).join("")}<p class="tiny">${checks.length} of 3 checked · Saved on this device</p></section>
+  <div class="grid">
+   <a class="tile" href="#" onclick="go('cinema');return false" style="--tile-image:url('./assets/cinema-projector.jpg')"><span class="tile-content"><b>The Cinematheque</b><small>Films, directors &amp; hidden gems</small></span></a>
+   <a class="tile" href="#" onclick="go('discover');return false" style="--tile-image:url('./assets/rainy-street.jpg')"><span class="tile-content"><b>The Passport Project</b><small>Tokyo, Hong Kong &amp; beyond</small></span></a>
+   <a class="tile" href="#" onclick="go('create');return false" style="--tile-image:url('./assets/archive-camera.jpg')"><span class="tile-content"><b>The Archive</b><small>Keep the nights worth remembering</small></span></a>
   </div>
-  <script>
-    const tabs=[["home","⌂","Home"],["discover","✦","Discover"],["cinema","▣","Cinema"],["play","◇","Play"],["create","✎","Create"]];
-    let current="home";
-    const goals=["Make a little progress on THE EXCHANGE","Do one thing for my future independence","Make time for something purely enjoyable"];
-    const quotes=["Your life is still unfolding.","You are allowed to build a life that excites you.","A small step is still a step toward somewhere new.","My story contains darkness, but it was never made of darkness alone.","Make room for the things that make you feel alive."];
-    const films=[["Collateral","2004 · Crime thriller","A taxi driver gets pulled into one unforgettable night in Los Angeles.","For nocturnal city atmosphere, suspense and fascinating characters."],["Chungking Express","1994 · Hong Kong romance","Two stories of loneliness, chance encounters and unexpected connection.","A love letter to Hong Kong's nighttime atmosphere."],["The Talented Mr. Ripley","1999 · Psychological thriller","Identity, ambition and deception in an exquisitely stylish world.","For character psychology and beautiful cinematography."],["The Game","1997 · Mystery thriller","A wealthy man finds his carefully controlled life turning into a mystery.","For the twists. Go in knowing as little as possible."]];
-    const prompts=["A woman receives a letter from herself, dated twenty years in the future. What does it say?","A luxury hotel has one room that doesn't appear on any floor plan. Who discovers it?","Two strangers meet every night at the same café, but neither remembers meeting the other.","A financial institution secretly sells its clients' happiest memories. One customer wants hers back."];
-    let filmIndex=0,promptIndex=0,quizChoice="";
-    const get=(key,fallback)=>{try{return JSON.parse(localStorage.getItem("ah_"+key))??fallback}catch{return fallback}};
-    const put=(key,value)=>localStorage.setItem("ah_"+key,JSON.stringify(value));
-    function nav(){document.getElementById("nav").innerHTML=tabs.map(([id,icon,name])=>`<button type="button" class="${current===id?'active':''}" aria-current="${current===id?'page':'false'}" onclick="go('${id}')">${icon} ${name}</button>`).join("")}
-    function go(tab){current=tab;render()}
-    function render(){
-      nav();const content=document.getElementById("content");
-      if(current==="home"){
-        const checks=get("goals",[]);
-        content.innerHTML=`<section class="card"><div class="label">Today's thought</div><div class="quote">“${quotes[new Date().getDate()%quotes.length]}”</div><p>Take your time. Keep going. You don't have to accomplish everything today.</p></section><section class="card"><div class="label">The Ambition Room</div><h2>Little steps count.</h2>${goals.map((goal,index)=>`<label class="goal"><input type="checkbox" ${checks.includes(index)?"checked":""} onchange="toggleGoal(${index},this.checked)"><span>${goal}</span></label>`).join("")}<p class="tiny">${checks.length} of 3 checked · Saved on this device</p></section><div class="grid"><div class="tile"><div class="emoji">🎬</div><b>The Cinematheque</b><small>Films, directors &amp; hidden gems</small></div><div class="tile"><div class="emoji">🌏</div><b>The Passport Project</b><small>Tokyo, Hong Kong &amp; beyond</small></div><div class="tile"><div class="emoji">🗝️</div><b>The Archive</b><small>Keep the nights worth remembering</small></div></div><section class="card"><div class="label">Tonight's movie club</div><h2>Collateral</h2><div class="movie-art"><span>MICHAEL MANN · 2004</span></div><p>A taxi driver gets pulled into one unforgettable night in Los Angeles. A perfect late-night watch.</p><button class="action" onclick="go('cinema')">Enter the Cinematheque →</button></section>`;
-      }
-      if(current==="discover"){
-        content.innerHTML=`<section class="card"><div class="label">The Passport Project</div><h2>Somewhere worth dreaming about.</h2><div class="grid"><div class="tile"><div class="emoji">🌃</div><b>Tokyo, Japan</b><small>Neon streets, museums, design and late-night cafés.</small></div><div class="tile"><div class="emoji">🌉</div><b>Hong Kong</b><small>Victoria Harbour, historic streets and cinematic skylines.</small></div><div class="tile"><div class="emoji">🏛️</div><b>Museums &amp; history</b><small>Art, architecture and stories worth travelling for.</small></div></div></section><section class="card"><div class="label">Curiosity dispatch</div><h2>Today's rabbit holes</h2><p>Pick a subject to explore in your browser. These open fresh searches rather than pretending to be live news feeds.</p>${["Museum exhibitions and cultural news","Video game news and releases","History discoveries and archaeology","Makeup and beauty trends","True crime documentary recommendations"].map(topic=>`<a class="pill" style="text-decoration:none" target="_blank" rel="noopener noreferrer" href="https://www.google.com/search?q=${encodeURIComponent(topic+" latest")}">${topic} ↗</a>`).join("")}</section><section class="card"><div class="label">A little reminder</div><div class="quote">“The world is still wide open. Don't forget to explore it.”</div></section>`;
-      }
-      if(current==="cinema"){
-        const film=films[filmIndex];
-        content.innerHTML=`<section class="card"><div class="label">The Cinematheque · Cruise Control</div><h2>${film[0]}</h2><span class="pill">${film[1]}</span><div class="movie-art"><span>TONIGHT'S SCREENING</span></div><p>${film[2]}</p><p><b>Why it's on your list:</b> ${film[3]}</p><button class="action" onclick="nextFilm()">Another movie ↻</button><button class="action secondary" onclick="findFilm()">Find where to watch ↗</button></section><section class="card"><div class="label">The Cruise Control archive</div><h2>Tom Cruise, forever in the frame.</h2><p>A little corner for the films, performances, behind-the-scenes stories and cinematic moments that make movie nights memorable.</p><div class="pill">Top Gun</div><div class="pill">Collateral</div><div class="pill">Mission: Impossible</div><div class="pill">Director's Cut</div></section><section class="card"><div class="label">Director's Cut</div><h3>Look closer.</h3><p>Next time you watch a favourite, notice how the lighting, camera movement, soundtrack and setting tell their own story.</p></section>`;
-      }
-      if(current==="play"){
-        content.innerHTML=`<section class="card"><div class="label">The 2 AM Club</div><h2>Would you rather?</h2><p>Spend a month in a futuristic Tokyo penthouse or a historic Hong Kong apartment overlooking Victoria Harbour?</p><button class="action ${quizChoice==="Tokyo"?"":"secondary"}" onclick="choose('Tokyo')">Tokyo · futuristic city life</button> <button class="action ${quizChoice==="Hong Kong"?"":"secondary"}" onclick="choose('Hong Kong')">Hong Kong · harbour views</button>${quizChoice?`<p class="quote">Excellent choice. ${quizChoice} it is. But we both know you're eventually visiting both. 😉</p>`:""}<button class="action secondary" onclick="choose('')">Reset</button></section><section class="card"><div class="label">Coming up in the quiz deck</div><h2>Choose your rabbit hole</h2><p>🎞️ Classic cinema trivia · 🏛️ Historical mysteries · 🎮 Video game universes · 🖼️ Art and architecture · 🔎 True crime television knowledge</p></section>`;
-      }
-      if(current==="create"){
-        const note=get("note","");
-        content.innerHTML=`<section class="card"><div class="label">The Writer's Room</div><h2>A little imagination.</h2><p>${prompts[promptIndex]}</p><button class="action" onclick="nextPrompt()">Another prompt ↻</button></section><section class="card"><div class="label">Midnight notebook</div><h2>Catch the thought.</h2><textarea id="note" placeholder="Ideas, plot twists, characters, random thoughts...">${escapeHtml(note)}</textarea><button class="action" onclick="saveNote()">Save on this device</button><p class="tiny" id="saveStatus">Your notes stay in this browser on this device.</p></section><section class="card"><div class="label">The Archive</div><h2>Nights worth remembering.</h2><p>Concerts, museums, favourite films, places explored, little victories and photographs worth keeping.</p><p><b>Memory No. 001</b> · Top Gun: Maverick — Live in Concert, Kennedy Center. The National Symphony Orchestra and the legendary Clear Cruise Control Margarita.</p><p><b>Memory No. 002</b> · The Weeknd — a night of spectacular production, music and atmosphere.</p><p class="tiny">These are starter entries inspired by the memories you shared. Add your own notes above.</p></section>`;
-      }
-    }
-    function toggleGoal(index,checked){const goalsDone=get("goals",[]).filter(value=>value!==index);if(checked)goalsDone.push(index);put("goals",goalsDone);render()}
-    function nextFilm(){filmIndex=(filmIndex+1)%films.length;render()}
-    function findFilm(){window.open("https://www.google.com/search?q="+encodeURIComponent(films[filmIndex][0]+" film where to watch"),"_blank","noopener")}
-    function nextPrompt(){promptIndex=(promptIndex+1)%prompts.length;render()}
-    function choose(value){quizChoice=value;render()}
-    function saveNote(){const value=document.getElementById("note").value;put("note",value);document.getElementById("saveStatus").textContent="Saved ✓ on this device."}
-    function escapeHtml(value){return String(value).replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]))}
-    const date=new Date();document.getElementById("dateLine").textContent=date.toLocaleDateString(undefined,{weekday:"long",month:"long",day:"numeric"}).toUpperCase()+" · YOUR PERSONAL EDITION";
-    render();
-
-    let installPrompt;
-    const installButton=document.getElementById("installButton");
-    window.addEventListener("beforeinstallprompt",event=>{event.preventDefault();installPrompt=event;installButton.classList.remove("hidden")});
-    installButton.addEventListener("click",async()=>{if(!installPrompt)return;installPrompt.prompt();await installPrompt.userChoice;installPrompt=null;installButton.classList.add("hidden")});
-    window.addEventListener("appinstalled",()=>installButton.classList.add("hidden"));
-    if("serviceWorker" in navigator && location.protocol.startsWith("http"))navigator.serviceWorker.register("./sw.js").catch(error=>console.error("Service worker registration failed:",error));
-  </script>
+  <section class="card"><div class="label">Tonight's movie club</div><h2>Collateral</h2><div class="movie-art"><span>MICHAEL MANN · 2004</span></div><p>A taxi driver gets pulled into one unforgettable night in Los Angeles. A perfect late-night watch.</p><button class="action" onclick="go('cinema')">Enter the Cinematheque →</button></section>`;
+ }
+ if(current==="discover"){
+  content.innerHTML=`<section class="card"><div class="label">The Passport Project</div><h2>Somewhere worth dreaming about.</h2><img class="feature-photo" src="./assets/rainy-street.jpg" alt="Rainy neon-lit city street at night"><div class="grid"><div class="tile" style="--tile-image:url('./assets/rainy-street.jpg')"><span class="tile-content"><b>Tokyo, Japan</b><small>Neon streets, museums, design and late-night cafés.</small></span></div><div class="tile" style="--tile-image:url('./assets/city-night.jpg')"><span class="tile-content"><b>Hong Kong</b><small>Harbour views, historic streets and cinematic skylines.</small></span></div><div class="tile" style="--tile-image:url('./assets/archive-camera.jpg')"><span class="tile-content"><b>Museums &amp; history</b><small>Art, architecture and stories worth travelling for.</small></span></div></div></section>
+  <section class="card"><div class="label">Curiosity dispatch</div><h2>Today's rabbit holes</h2><p>Pick a subject to explore in your browser. These open fresh searches rather than pretending to be live news feeds.</p>${["Museum exhibitions and cultural news","Video game news and releases","History discoveries and archaeology","Makeup and beauty trends","True crime documentary recommendations"].map(topic=>`<a class="pill" style="text-decoration:none" target="_blank" rel="noopener noreferrer" href="https://www.google.com/search?q=${encodeURIComponent(topic+" latest")}">${topic} ↗</a>`).join("")}</section>
+  <section class="card"><div class="label">A little reminder</div><div class="quote">“The world is still wide open. Don't forget to explore it.”</div></section>`;
+ }
+ if(current==="cinema"){
+  const film=films[filmIndex];
+  content.innerHTML=`<section class="card"><div class="label">The Cinematheque · Cruise Control</div><h2>${film[0]}</h2><span class="pill">${film[1]}</span><div class="movie-art"><span>TONIGHT'S SCREENING</span></div><p>${film[2]}</p><p><b>Why it's on your list:</b> ${film[3]}</p><button class="action" onclick="nextFilm()">Another movie ↻</button><button class="action secondary" onclick="findFilm()">Find where to watch ↗</button></section>
+  <section class="card"><div class="label">The Cruise Control archive</div><h2>Tom Cruise, forever in the frame.</h2><img class="feature-photo" src="./assets/city-night.jpg" alt="Cinematic city skyline at night"><p>A little corner for the films, performances, behind-the-scenes stories and cinematic moments that make movie nights memorable.</p><span class="pill">Top Gun</span><span class="pill">Collateral</span><span class="pill">Mission: Impossible</span><span class="pill">Director's Cut</span></section>
+  <section class="card"><div class="label">Director's Cut</div><h3>Look closer.</h3><p>Next time you watch a favourite, notice how the lighting, camera movement, soundtrack and setting tell their own story.</p></section>`;
+ }
+ if(current==="play"){
+  content.innerHTML=`<section class="card"><div class="label">The 2 AM Club</div><h2>Would you rather?</h2><p>Spend a month in a futuristic Tokyo penthouse or a historic Hong Kong apartment overlooking the harbour?</p><button class="action ${quizChoice==="Tokyo"?"":"secondary"}" onclick="choose('Tokyo')">Tokyo · futuristic city life</button> <button class="action ${quizChoice==="Hong Kong"?"":"secondary"}" onclick="choose('Hong Kong')">Hong Kong · harbour views</button>${quizChoice?`<p class="quote">Excellent choice. ${quizChoice} it is. But we both know you're eventually visiting both. 😉</p>`:""}<button class="action secondary" onclick="choose('')">Reset</button></section><section class="card"><div class="label">Coming up in the quiz deck</div><h2>Choose your rabbit hole</h2><p>🎞️ Classic cinema trivia · 🏛️ Historical mysteries · 🎮 Video game universes · 🖼️ Art and architecture · 🔎 True crime television knowledge</p></section>`;
+ }
+ if(current==="create"){
+  const note=get("note","");
+  content.innerHTML=`<section class="card"><div class="label">The Writer's Room</div><h2>A little imagination.</h2><p>${prompts[promptIndex]}</p><button class="action" onclick="nextPrompt()">Another prompt ↻</button></section><section class="card"><div class="label">Midnight notebook</div><h2>Catch the thought.</h2><textarea id="note" placeholder="Ideas, plot twists, characters, random thoughts...">${escapeHtml(note)}</textarea><button class="action" onclick="saveNote()">Save on this device</button><p class="tiny" id="saveStatus">Your notes stay in this browser on this device.</p></section><section class="card"><div class="label">The Archive</div><h2>Nights worth remembering.</h2><img class="feature-photo" src="./assets/archive-camera.jpg" alt="Vintage camera and photographs on a desk"><p>Concerts, museums, favourite films, places explored, little victories and photographs worth keeping.</p><p><b>Memory No. 001</b> · Top Gun: Maverick — Live in Concert, Kennedy Center. The National Symphony Orchestra and the legendary Clear Cruise Control Margarita.</p><p><b>Memory No. 002</b> · The Weeknd — a night of spectacular production, music and atmosphere.</p><p class="tiny">These are starter entries inspired by the memories you shared. Add your own notes above.</p></section>`;
+ }
+}
+function toggleGoal(index,checked){const done=get("goals",[]).filter(value=>value!==index);if(checked)done.push(index);put("goals",done);render()}
+function nextFilm(){filmIndex=(filmIndex+1)%films.length;render()}
+function findFilm(){window.open("https://www.google.com/search?q="+encodeURIComponent(films[filmIndex][0]+" film where to watch"),"_blank","noopener")}
+function nextPrompt(){promptIndex=(promptIndex+1)%prompts.length;render()}
+function choose(value){quizChoice=value;render()}
+function saveNote(){const value=document.getElementById("note").value;put("note",value);document.getElementById("saveStatus").textContent="Saved ✓ on this device."}
+function escapeHtml(value){return String(value).replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]))}
+const date=new Date();document.getElementById("dateLine").textContent=date.toLocaleDateString(undefined,{weekday:"long",month:"long",day:"numeric"}).toUpperCase()+" · YOUR PERSONAL EDITION";
+render();
+if("serviceWorker" in navigator && location.protocol.startsWith("http"))navigator.serviceWorker.register("./sw.js").catch(error=>console.error("Service worker registration failed:",error));
+</script>
 </body>
 </html>
